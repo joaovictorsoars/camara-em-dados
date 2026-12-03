@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:18.7-alpine3.24
+    environment:
+      POSTGRES_DB: camara_em_dados
+      POSTGRES_USER: camara
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-camara_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "camara",
+          "-d",
+          "camara_em_dados",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
