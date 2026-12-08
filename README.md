@@ -98,4 +98,5 @@ Schema `camara_em_dados`, sete tabelas: `execucao_carga`, `deputado`, `categoria
 
 ## Grupo
 
-Preencha com os nomes e as matrículas.
+Fabrícia Brito
+João Victor
